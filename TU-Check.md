@@ -58,14 +58,14 @@
 * Cost Optimization จุดแข็ง : ลดค่าใช้จ่ายกระดาษและแรงงาน / จุดอ่อน : ค่าใช้จ่าย Cloud และการประมวลผลสูงขึ้น
 
 # Development/Improvement Plan
-Checkpoint #1
+## Checkpoint #1
 * ออกแบบฐานข้อมูล
 * ทำ Prototype ระบบเช็คชื่อด้วย GPS
-Checkpoint #2
+## Checkpoint #2
 * พัฒนาโมดูล Face Recognition
 * เชื่อมต่อกับระบบรายวิชา
 * สร้าง Dashboard สำหรับอาจารย์
-Final
+## Final
 * ระบบสมบูรณ์พร้อมใช้งาน (Mobile/Web)
 * รายงานผลสรุปการเข้าเรียน
 * Deployment บน Cloud
