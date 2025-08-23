@@ -32,7 +32,7 @@
 * จัดทำรายงานสรุปการเข้าเรียนรายวิชา 
 
 # Initial Architecture Diagram
-<img width="1700" height="844" alt="CS361-dia" src="https://github.com/user-attachments/assets/47559902-fdea-4198-8823-7b82ecb6765f" />
+<img width="1490" height="1112" alt="CS361-dia2" src="https://github.com/user-attachments/assets/911a6718-097e-4d48-a84e-b849d0649bcd" />
 
 # Assumption & Constraints
 * นักศึกษามี Smartphone พร้อมกล้อง สำหรับใช้งานระบบ
