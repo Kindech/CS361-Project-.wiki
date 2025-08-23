@@ -32,16 +32,16 @@
 * จัดทำรายงานสรุปการเข้าเรียนรายวิชา 
 
 # Initial Architecture Diagram
-*  [ Mobile App / Web App ]
-*           |
-*           v
-* [ API Gateway ] --- Authentication (SSO/Student ID)
-*           |
-*           v
-* [ Attendance Service ] ----> [ Face Recognition / GPS Validation ]
-*           |
-*           v
-* [ Database (RDS) ] ----> [ Reports / Dashboard ]
+ [ Mobile App / Web App ]
+           |
+           v
+ [ API Gateway ] --- Authentication (SSO/Student ID)
+           |
+           v
+ [ Attendance Service ] ----> [ Face Recognition / GPS Validation ]
+           |
+           v
+ [ Database (RDS) ] ----> [ Reports / Dashboard ]
 
 # Assumption & Constraints
 * นักศึกษามี Smartphone พร้อมกล้อง สำหรับใช้งานระบบ
