@@ -21,7 +21,7 @@
 
 # Objectives
 สำหรับนักศึกษา
-* เช็คชื่อเข้าเรียนผ่านถ่ายรูปใบหน้า หรือ ตรวจสอบพิกัด GPS
+* เช็คชื่อเข้าเรียนผ่านการถ่ายรูปใบหน้า หรือ ตรวจสอบพิกัด GPS
 * สามารถดูประวัติการเข้าเรียนย้อนหลัง
 สำหรับอาจารย์
 * ดูสถานะการเข้าเรียนของนักศึกษาแบบเรียลไทม์
@@ -32,27 +32,16 @@
 * จัดทำรายงานสรุปการเข้าเรียนรายวิชา 
 
 # Initial Architecture Diagram
- [ Mobile App / Web App ]
-           |
-           v
- [ API Gateway ] --- Authentication (SSO/Student ID)
-           |
-           v
- [ Attendance Service ] ----> [ Face Recognition / GPS Validation ]
-           |
-           v
- [ Database (RDS) ] ----> [ Reports / Dashboard ]
 
 # Assumption & Constraints
 * นักศึกษามี Smartphone พร้อมกล้อง สำหรับใช้งานระบบ
 * อินเทอร์เน็ตมหาวิทยาลัยต้องครอบคลุมพื้นที่การเรียนการสอน
-* Face Recognition อาจมีความคลาดเคลื่อน
 * ระบบต้องรองรับผู้ใช้งานจำนวนมากพร้อมกัน
 * ข้อมูลนักศึกษาต้องถูกเก็บอย่าง ปลอดภัย และเป็นไปตาม PDPA
 
 # Well-Architected Analysis
 * Operational Excellence จุดแข็ง : ระบบอัตโนมัติ ใช้งานง่าย / จุดอ่อน : ต้องการ Training ในช่วงแรก
-* Security จุดแข็ง : ใช้ Face Recognition + Authentication / จุดอ่อน : ต้องเข้มงวดเรื่อง PDPA
+* Security จุดแข็ง : ใช้ Authentication / จุดอ่อน : ต้องเข้มงวดเรื่อง PDPA
 * Reliability จุดแข็ง : ระบบ Cloud รองรับการทำงานตลอดเวลา / จุดอ่อน : ต้องมี Failover หากกล้อง/เซิร์ฟเวอร์ล่ม
 * Performance Efficiency จุดแข็ง : ตรวจสอบแบบเรียลไทม์ / จุดอ่อน : อาจช้าหากนักศึกษาเข้าใช้งานพร้อมกันจำนวนมาก
 * Cost Optimization จุดแข็ง : ลดค่าใช้จ่ายกระดาษและแรงงาน / จุดอ่อน : ค่าใช้จ่าย Cloud และการประมวลผลสูงขึ้น
@@ -62,7 +51,6 @@
 * ออกแบบฐานข้อมูล
 * ทำ Prototype ระบบเช็คชื่อด้วย GPS
 ## Checkpoint #2
-* พัฒนาโมดูล Face Recognition
 * เชื่อมต่อกับระบบรายวิชา
 * สร้าง Dashboard สำหรับอาจารย์
 ## Final
