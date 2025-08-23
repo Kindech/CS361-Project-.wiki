@@ -51,13 +51,11 @@
 * ข้อมูลนักศึกษาต้องถูกเก็บอย่าง ปลอดภัย และเป็นไปตาม PDPA
 
 # Well-Architected Analysis
-Operational Excellence จุดแข็ง : ระบบอัตโนมัติ ใช้งานง่าย / จุดอ่อน : ต้องการ Training ในช่วงแรก
-Security จุดแข็ง : ใช้ Face Recognition + Authentication / จุดอ่อน : 
-ต้องเข้มงวดเรื่อง PDPA
-Reliability จุดแข็ง : ระบบ Cloud รองรับการทำงานตลอดเวลา / จุดอ่อน : ต้องมี Failover หากกล้อง/เซิร์ฟเวอร์ล่ม
-Performance Efficiency จุดแข็ง : ตรวจสอบแบบเรียลไทม์ / จุดอ่อน : อาจช้าหากนักศึกษาเข้าใช้งานพร้อมกันจำนวนมาก
-Cost Optimization จุดแข็ง : ลดค่าใช้จ่ายกระดาษและแรงงาน / จุดอ่อน : 
-ค่าใช้จ่าย Cloud และการประมวลผลสูงขึ้น
+* Operational Excellence จุดแข็ง : ระบบอัตโนมัติ ใช้งานง่าย / จุดอ่อน : ต้องการ Training ในช่วงแรก
+* Security จุดแข็ง : ใช้ Face Recognition + Authentication / จุดอ่อน : ต้องเข้มงวดเรื่อง PDPA
+* Reliability จุดแข็ง : ระบบ Cloud รองรับการทำงานตลอดเวลา / จุดอ่อน : ต้องมี Failover หากกล้อง/เซิร์ฟเวอร์ล่ม
+* Performance Efficiency จุดแข็ง : ตรวจสอบแบบเรียลไทม์ / จุดอ่อน : อาจช้าหากนักศึกษาเข้าใช้งานพร้อมกันจำนวนมาก
+* Cost Optimization จุดแข็ง : ลดค่าใช้จ่ายกระดาษและแรงงาน / จุดอ่อน : ค่าใช้จ่าย Cloud และการประมวลผลสูงขึ้น
 
 # Development/Improvement Plan
 Checkpoint #1
