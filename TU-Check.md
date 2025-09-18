@@ -53,6 +53,7 @@
 
 # Development/Improvement Plan
 ## Checkpoint #1
+* ออกแบบ Frontend
 * ออกแบบฐานข้อมูล
 * ทำ Prototype ระบบเช็คชื่อด้วย GPS
 ## Checkpoint #2
