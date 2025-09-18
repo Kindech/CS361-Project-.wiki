@@ -53,12 +53,12 @@
 
 # Development/Improvement Plan
 ## Checkpoint #1
-* ออกแบบ Frontend
-* ออกแบบฐานข้อมูล
-* ทำ Prototype ระบบเช็คชื่อด้วย GPS
+* ออกแบบ Frontend และ UI ใน Figma
 ## Checkpoint #2
 * เชื่อมต่อกับระบบรายวิชา
 * สร้าง Dashboard สำหรับอาจารย์
+* ออกแบบฐานข้อมูล
+* ทำ Prototype ระบบเช็คชื่อด้วย GPS
 ## Final
 * ระบบสมบูรณ์พร้อมใช้งาน (Mobile/Web)
 * รายงานผลสรุปการเข้าเรียน
