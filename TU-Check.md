@@ -54,6 +54,8 @@
 # Development/Improvement Plan
 ## Checkpoint #1
 * ออกแบบ Frontend และ UI ใน Figma
+* เชื่อม REST API TU กับ เว็บ
+* Deploy เว็บบน S3
 ## Checkpoint #2
 * เชื่อมต่อกับระบบรายวิชา
 * สร้าง Dashboard สำหรับอาจารย์
