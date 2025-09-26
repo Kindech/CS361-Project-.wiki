@@ -1,7 +1,7 @@
 # ช่วงเวลาที่ดำเนินการ
 เริ่มต้น: 25 ส.ค. 2568
 
-สิ้นสุด: 26 ก.ย. 2568
+สิ้นสุด: 28 ก.ย. 2568
 
 # Progress Report
 S – Situation
@@ -35,5 +35,3 @@ Deploy Frontend สำเร็จ → นักศึกษาสามาร�
 ตรงตาม Well-Architected Pillars:
 
 Operational Excellence: มีระบบ prototype ที่ deploy และ monitor ได้
-
-Performance Efficiency: ใช้ CloudFront ทำให้โหลดได้เร็วขึ้น (~40% เมื่อเทียบกับไม่ใช้ CDN)
