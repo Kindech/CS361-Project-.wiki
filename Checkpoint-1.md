@@ -22,9 +22,9 @@ A – Action
 
 ทีม UI/UX ใช้ Figma ออกแบบหน้าจอ → หน้า Login, หน้าเช็คชื่อ, Dashboard อาจารย์
 
-ทีม Frontend พัฒนา static site (React) และ deploy บน AWS S3 + CloudFront
+ทีม Frontend พัฒนา static site และ deploy บน AWS S3
 
-ทดสอบการเข้าถึงผ่าน public URL
+ทดสอบการเข้าถึงผ่าน URL
 
 R – Result
 
