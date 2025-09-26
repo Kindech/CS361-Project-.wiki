@@ -4,7 +4,7 @@
 สิ้นสุด: 28 ก.ย. 2568
 
 # ความคืบหน้าจาก GitHub Repo
-
+<img width="1000" height="700" alt="image" src="https://github.com/user-attachments/assets/55615cd2-1c1b-4e58-881f-bfe2aad17a06" />
 
 # Progress Report
 S – Situation
