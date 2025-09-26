@@ -4,6 +4,9 @@
 สิ้นสุด: 28 ก.ย. 2568
 
 # ความคืบหน้าจาก GitHub Repo
+<img width="900" height="320" alt="image" src="https://github.com/user-attachments/assets/f1632813-5285-49ce-b873-a6363345204b" />
+<img width="900" height="700" alt="image" src="https://github.com/user-attachments/assets/83911c70-6e5a-4e10-96b0-ca365c7d9bd5" />
+<img width="1000" height="800" alt="image" src="https://github.com/user-attachments/assets/6c24984f-8614-4721-89b6-6d60cb20aa79" />
 
 
 # Progress Report
