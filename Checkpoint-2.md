@@ -3,6 +3,9 @@
 
 สิ้นสุด: 26 ต.ค. 2568
 
+# Update Architecture Diagram
+<img width="2000" height="600" alt="diagram" src="https://github.com/user-attachments/assets/6f000ac3-53a8-46ec-830b-b47dbb0324c5" />
+
 # ความคืบหน้าจาก GitHub Repo
 <img width="2000" height="600" alt="image" src="https://github.com/user-attachments/assets/650a6c1b-786c-4bae-a3b3-bc1a72931e20" />
 
