@@ -1,11 +1,11 @@
 # Progress Report
 S – Situation
 
-ระบบเช็คชื่อออนไลน์ทำงานครบลูปแล้ว (Login → Check-in → Dashboard)
+- ระบบเช็คชื่อออนไลน์ทำงานครบลูปแล้ว (Login → Check-in → Dashboard)
 
 T – Task
 
-เพิ่มคุณลักษณะเชิง analytics และ feedback เพื่อยกระดับระบบให้มีความสมบูรณ์ตามแนวคิด Cloud Architecture
+- เพิ่มคุณลักษณะเชิง analytics และ feedback เพื่อยกระดับระบบให้มีความสมบูรณ์ตามแนวคิด Cloud Architecture
 
 A – Action
 
