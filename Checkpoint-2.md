@@ -18,6 +18,7 @@ T – Task
 
 - เพิ่มคุณลักษณะเชิง analytics และ feedback เพื่อยกระดับระบบให้สอดคล้องกับแนวคิด AWS Well-Architected Pillars: Operational Excellence & Performance Efficiency
 - ระบบต้องสามารถเก็บคะแนน feedback และสรุปข้อมูลการเข้าเรียนรายสัปดาห์ได้
+- ทำให้ Dashboard มีรายชื่อเพิ่มขึ้นแบบ Real-Time
 
 A – Action
 
