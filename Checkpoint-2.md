@@ -1,1 +1,19 @@
-1
+# Progress Report
+S – Situation
+
+ระบบเช็คชื่อออนไลน์ทำงานครบลูปแล้ว (Login → Check-in → Dashboard)
+
+T – Task
+
+เพิ่มคุณลักษณะเชิง analytics และ feedback เพื่อยกระดับระบบให้มีความสมบูรณ์ตามแนวคิด Cloud Architecture
+
+A – Action
+
+- พัฒนา Lambda saveFeedbackFunction เพื่อเก็บคะแนนความเข้าใจ (rating 1–5) และข้อความเพิ่มเติม
+- ปรับปรุง getDashboardFunction ให้สามารถรวมข้อมูลการเข้าเรียนรายสัปดาห์ และแปลงเป็นไฟล์ CSV ผ่าน boto3 ใน S3
+- ออกแบบหน้า Dashboard ใหม่ให้มีส่วนสรุปเปอร์เซ็นต์การเข้าเรียนต่อสัปดาห์
+
+R – Result
+
+- ระบบสามารถรับ feedback จากนักศึกษาได้จริง และเก็บไว้ใน DynamoDB
+- Dashboard แสดงข้อมูลสรุปการเข้าเรียนรายสัปดาห์ และมีปุ่ม Download CSV ที่อาจารย์สามารถกดดาวน์โหลดข้อมูลทั้งหมดได้
