@@ -4,7 +4,7 @@
 สิ้นสุด: 26 ต.ค. 2568
 
 # ความคืบหน้าจาก GitHub Repo
-<img width="1920" height="952" alt="Screenshot 2025-10-25 202747" src="https://github.com/user-attachments/assets/73deb46b-eb39-49e0-a4aa-27bf4eb7c692" />
+<img width="1916" height="1080" alt="image" src="https://github.com/user-attachments/assets/650a6c1b-786c-4bae-a3b3-bc1a72931e20" />
 
 # Progress Report
 S – Situation
