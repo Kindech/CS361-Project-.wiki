@@ -9,17 +9,18 @@
 # Progress Report
 S – Situation
 
-- ระบบเช็คชื่อออนไลน์ทำงานครบลูปแล้ว (Login → Check-in → Dashboard)
+- ระบบเช็คชื่อออนไลน์ทำงานครบลูปแล้ว (Login → Check-in → Dashboard) แล้วแต่ยังขาดส่วนวิเคราะห์ข้อมูล (analytics) และการ feedback
 
 T – Task
 
-- เพิ่มคุณลักษณะเชิง analytics และ feedback เพื่อยกระดับระบบให้มีความสมบูรณ์ตามแนวคิด Cloud Architecture
+- เพิ่มคุณลักษณะเชิง analytics และ feedback เพื่อยกระดับระบบให้สอดคล้องกับแนวคิด AWS Well-Architected Pillars: Operational Excellence & Performance Efficiency
+- ระบบต้องสามารถเก็บคะแนน feedback และสรุปข้อมูลการเข้าเรียนรายสัปดาห์ได้
 
 A – Action
 
-- พัฒนา Lambda saveFeedbackFunction เพื่อเก็บคะแนนความเข้าใจ (rating 1–5) และข้อความเพิ่มเติม
-- ปรับปรุง getDashboardFunction ให้สามารถรวมข้อมูลการเข้าเรียนรายสัปดาห์ และแปลงเป็นไฟล์ CSV ผ่าน boto3 ใน S3
-- ออกแบบหน้า Dashboard ใหม่ให้มีส่วนสรุปเปอร์เซ็นต์การเข้าเรียนต่อสัปดาห์
+- พัฒนา Lambda Function (saveFeedbackFunction) สำหรับบันทึกคะแนนความเข้าใจ (rating 1–5) และข้อความแสดงความคิดเห็น โดยเชื่อมต่อกับ DynamoDB เพื่อเก็บข้อมูลแบบ Serverless ช่วยเพิ่ม Operational Efficiency
+- ปรับปรุง getDashboardFunction ให้สามารถรวมข้อมูลการเข้าเรียนรายสัปดาห์ และแปลงเป็นไฟล์ CSV ให้ดาวน์โหลดได้
+- ออกแบบหน้า Dashboard ใหม่ให้มีส่วนสรุปเปอร์เซ็นต์การเข้าเรียนต่อสัปดาห์ และปุ่ม “Download CSV” สำหรับอาจารย์
 
 R – Result
 
