@@ -73,3 +73,9 @@
 * ดู rating จากนักศึกษา
 
 # Well Architected Framework
+
+# ภาพแสดงผลรวมในการทํางานจาก Github Repo Project
+
+# Lessons Learned
+
+# Impact & Next Steps
