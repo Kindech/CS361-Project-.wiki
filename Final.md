@@ -84,10 +84,10 @@
 
 * แยก Lambda ชัดเจนตามหน้าที่ เช่น
 
-getMeFunction
-saveCheckinFunction
-getDashboardFunction
-exportCSVFunction
+1. getMeFunction
+1. saveCheckinFunction
+1. getDashboardFunction
+1. exportCSVFunction
 
 ประโยชน์:
 
