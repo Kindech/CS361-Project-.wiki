@@ -9,215 +9,71 @@
 
 (2) Backend – Serverless on AWS
 
-### Amazon Cognito
+Amazon Cognito
 * จัดการ Authentication (login)
-* จัดการ Role-based access (student / teacher groups)
+* จัดการ Role-based access (Students / Teachers groups)
 
-### API Gateway
+API Gateway
 * ทำหน้าที่เป็น REST API endpoint
 * ตรวจสอบ Token (JWT) → ส่งข้อมูล claims เข้าสู่ Lambda
 
-### AWS Lambda Functions
+AWS Lambda Functions
+1. ระบบล็อกอิน (Authentication)
 * getMeFunction: ตรวจสอบ role จาก token
-* saveCheckinFunction: บันทึกข้อมูลเช็คชื่อ + อัปโหลดรูปไป S3
-* getDashboardFunction: ดึงข้อมูลผู้เช็คชื่อ + สรุปเปอร์เซ็นต์การเข้าเรียน
-* saveFeedbackFunction: นักศึกษาให้คะแนนความเข้าใจ
-* exportCSVFunction: สร้างไฟล์ CSV และเก็บลง S3
+2. ระบบอาจารย์ (Lecturer System)
+* startClassSession: ทำงานเมื่ออาจารย์กด "เริ่มสอน" สร้างคาบให้นักเรียนเช็คชื่อ
+* endClassSession: ทำงานเมื่ออาจารย์กด "ปิดคาบเรียน" จะปิดการเข็คชื่อของนักเรียน
+3. ระบบนักศึกษา (Student System)
+* getActiveSession: เพื่อค้นหาว่ามีคาบเรียนไหนที่ status เป็น ACTIVE หรือไม่ ถ้ามี ก็จะส่ง sessionId กลับไปให้ปุ่ม "Check" ทำงาน
+* recordAttendance: ทำงานเมื่อนักศึกษากด "ยืนยัน" การเช็คชื่อโดยจะบันทึกข้อมูลการเช็คชื่อ ลงในตาราง Attendance และสร้าง S3 Pre-signed URL สำหรับให้หน้าเว็บอัปโหลดไฟล์รูปภาพตามไป
+4. ระบบรายงานและสถิติ (Dashboard & Stats)
+* getAttendance: ดึงข้อมูล 2 ชุดหลัก: 1) "บัญชีรายชื่อเต็ม" (Full Roster) จาก Cognito Group 'Students' และ 2) "ข้อมูลการเช็คชื่อจริง" จากตาราง Attendance ของคาบเรียนนั้นๆ เพื่อนำมาเปรียบเทียบและแสดงผล (เข้าเรียน/ขาดเรียน)
+* getStudentStats: ดึงข้อมูลสถิติเชิงลึกของนักศึกษา 1 คนใน 1 วิชา โดยจะดึง "คาบเรียนทั้งหมด" (จาก ClassSessions) และ "ประวัติการเช็คชื่อทั้งหมด" (จาก Attendance) ของนักศึกษาคนนั้นมาคำนวณ % การเข้าเรียน และสร้างตารางประวัติรายคาบ
+* deleteAttendance: ลบข้อมูลการเช็คชื่อของนักศึกษา 1 รายการ ออกจากทั้งตาราง Attendance และลบไฟล์รูปภาพออกจาก S3
+* exportAttendanceCSV: สร้างไฟล์ CSV สรุปสถานะการเข้าเรียน (เข้า/ขาด) ของนักศึกษาทุกคนใน "ทุกตาบเรียน" ที่ระบุ
+
 
 (3) Storage Layer
 
-### DynamoDB
+DynamoDB
 * Table: Attendance → เก็บข้อมูลเช็คชื่อ
-* Table: Users → เก็บข้อมูลนักศึกษา/อาจารย์
 * Table: ClassSessions → คาบเรียน
-* Table: Feedback → คะแนนความเข้าใจ
+* Table: Courses → เก็บชื่อวิชา
 
-### Amazon S3
+Amazon S3
 * เก็บรูปภาพที่นักศึกษา upload
-* เก็บไฟล์ CSV ที่อาจารย์ export
 
 ### Core Functionalities of the System
 
-#### Student
+Student
 
-* Login ผ่าน Cognito
+Login ผ่าน Cognito
 
-* ระบบ redirect อัตโนมัติไปหน้า student
+ระบบ redirect อัตโนมัติไปหน้า student
 
-* หน้า Check-in:
+หน้า Check-in:
+สามารถให้คะแนนความเข้าใจ (1–5) + comment
 
-* ถ่าย/อัปโหลดรูป
+ถ่าย/อัปโหลดรูป
 
-* บันทึกรูป → S3
+บันทึกรูป → S3
 
-* บันทึกข้อมูล (เวลา, email, userId, course, location) → DynamoDB
+บันทึกข้อมูล (checkingtime, userId, courseid, rating, comment) → DynamoDB
 
-* สามารถให้คะแนนความเข้าใจ (1–5) + comment
+Teacher
 
-#### Teacher
+Dashboard รายวิชาที่สอน
 
-* Dashboard รายวิชาที่สอน
+ดูข้อมูลผู้เช็คชื่อ :
 
-* ดูข้อมูลผู้เช็คชื่อ (เรียลไทม์):
+รูป, เวลา, รายชื่อ, คะเเนนความเข้าใจ, comment, ลบข้อมูล 
 
-* รูป, เวลา, รายชื่อ
+Analytics:
 
-#### Analytics
+เปอร์เซ็นต์ผู้เข้าเรียนรายสัปดาห์
 
-* เปอร์เซ็นต์ผู้เข้าเรียนรายสัปดาห์
+เปอร์เซ็นต์รวมรายวิชา
 
-* เปอร์เซ็นต์รวมรายวิชา
+Download CSV (ทุกคาบ)
 
-* Download CSV (รายสัปดาห์หรือรายคาบ)
-
-* ดู rating จากนักศึกษา
-
-# Well Architected Framework
-
-## Operational Excellence (การดำเนินงานมีประสิทธิภาพ)
-
-หลักฐานในระบบ:
-
-* ใช้ AWS Lambda + API Gateway ทำให้ deployment ง่ายมาก (push code → deploy)
-
-* ระบบรองรับการเก็บ log ผ่าน CloudWatch Logs
-
-* แยก Lambda ชัดเจนตามหน้าที่ เช่น
-
-1. getMeFunction
-1. saveCheckinFunction
-1. getDashboardFunction
-1. exportCSVFunction
-
-ประโยชน์:
-
-* แก้ปัญหาเฉพาะจุดได้ง่าย (function isolation)
-
-* ลด downtime เพราะไม่มี server
-
-* เวอร์ชันโค้ดถูกจัดเก็บใน GitHub อย่างเป็นระบบและตรวจสอบย้อนหลังได้
-
-## Security (ความปลอดภัยของข้อมูล)
-
-หลักฐานในระบบ:
-
-* ใช้ Amazon Cognito สำหรับ Authentication + Authorization
-
-* แยก Role ชัดเจน:
-
-* Student → เช็คชื่อ
-
-* Teacher → ดู Dashboard / Export CSV
-
-* การเข้าถึง Lambda ทุกรายการต้องมี ID Token แบบ Bearer
-
-* S3 ใช้โฟลเดอร์แบบ studentId/* ลดการรั่วไหลของไฟล์
-
-* DynamoDB ไม่มีข้อมูล PII ที่ไวต่อความเสี่ยง (เช่น เบอร์โทร / ที่อยู่)
-
-ประโยชน์:
-
-* ลดความเสี่ยงจากการโจมตี SQL Injection เพราะเป็น NoSQL
-
-* จำกัดสิทธิ์ตาม principle of least privilege
-
-* ผู้ใช้ทุกคนต้อง Auth ผ่าน Cognito เสมอ
-
-## Reliability (ความเสถียร)
-
-หลักฐานในระบบ:
-
-* API Gateway รองรับ auto-scaling ตามปริมาณ request
-
-* DynamoDB ไม่ต้องดูแล server ไม่มี downtime จาก maintenance
-
-* Lambda รองรับ execution concurrency โดยอัตโนมัติ
-
-* การออกแบบ table:
-
-Attendance ใช้ (sessionId, userId) → ไม่ชนกัน
-
-Enrollments ใช้ (courseId, userId) → ค้นหาได้เร็วมาก
-
-Dashboard query เฉพาะ courseId ลด scan overload
-
-ประโยชน์:
-
-* ระบบไม่ล่มแม้มีนักศึกษาจำนวนมากเช็คชื่อพร้อมกัน
-
-* ไม่ต้องทำ Load Balancer หรือ HA เอง
-
-## Performance Efficiency (ประสิทธิภาพการประมวลผล)
-
-หลักฐานในระบบ:
-
-* ใช้ DynamoDB ซึ่งเป็น low-latency (<10ms) read/write
-
-* Dashboard ไม่ดึงข้อมูลทุกคาบ แต่ดึงเฉพาะ courseId ผ่าน scan filter
-
-* เพื่อนในกลุ่มเพิ่มการคำนวณเปอร์เซ็นต์การเข้าเรียน → ทำภายใน Lambda ไม่ทำใน frontend
-
-* ระบบ Export CSV ทำงานแบบ on-demand เพื่อไม่กินทรัพยากร
-
-ประโยชน์:
-
-* Query เร็วมากแม้ข้อมูลจำนวนมาก
-
-* ภาระงานส่วนใหญ่ไปอยู่ใน Lambda ไม่ได้ดึงมาประมวลผลบน client
-
-## Cost Optimization (ลดค่าใช้จ่าย)
-
-หลักฐานในระบบ:
-
-* 100% Serverless → จ่ายเท่าที่ใช้ (Pay-per-use)
-
-* DynamoDB ใช้ on-demand capacity (เหมาะกับระบบที่ traffic ไม่แน่นอน)
-
-* รูปภาพนักเรียนเก็บบน S3 ซึ่งมีราคาถูกกว่า RDS หลายเท่า
-
-* สามารถย้ายรูปเก่าไป S3 Standard-IA เพื่อประหยัดค่า storage
-
-* ค่าใช้จ่ายโดยประมาณ:
-
-Lambda: หลักสิบ–ร้อยบาทต่อเดือน
-
-API Gateway: ตามจำนวน request
-
-S3: รูปภาพน้อย ไม่กี่ MB
-
-DynamoDB: น้อยกว่า 25 บาท/เดือน
-
-ประโยชน์:
-
-* เหมาะกับระบบสาขา CS ที่ไม่ได้มี traffic ตลอดทั้งปี
-
-* ไม่ต้องเช่า EC2 หรือฐานข้อมูลราคาแพง
-
-## Sustainability (ความยั่งยืนด้านพลังงาน)
-
-หลักฐานในระบบ:
-
-* Lambda + DynamoDB + S3 → ไม่มี server วิ่งค้าง (Zero idle resources)
-
-* Static Web Hosting → ไม่มีการ render ฝั่ง server
-
-* Query เฉพาะข้อมูลที่จำเป็น ลด compute load
-
-* Export CSV แบบ on-demand ไม่สร้าง batch job ไม่สิ้นเปลืองพลังงาน
-
-ประโยชน์:
-
-* ลด energy footprint แบบชัดเจน
-
-* Serverless architecture คือโมเดลที่ประหยัดพลังงานที่สุดของ AWS
-
-# ภาพแสดงผลรวมในการทํางานจาก Github Repo Project
-
-<img width="625" height="600" alt="image" src="https://github.com/user-attachments/assets/d2bd60cb-05e5-49f1-877a-4e04b2f684dd" />
-
-<img width="625" height="603" alt="image" src="https://github.com/user-attachments/assets/c51ee09e-eac6-49af-abf6-89b377ae4934" />
-
-
-# Lessons Learned
-
-# Impact & Next Steps
+ดู rating จากนักศึกษา
