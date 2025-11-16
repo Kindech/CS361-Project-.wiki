@@ -76,9 +76,9 @@
 
 # ภาพแสดงผลรวมในการทํางานจาก Github Repo Project
 
-<img width="9000" height="600" alt="image" src="https://github.com/user-attachments/assets/d2bd60cb-05e5-49f1-877a-4e04b2f684dd" />
+<img width="625" height="600" alt="image" src="https://github.com/user-attachments/assets/d2bd60cb-05e5-49f1-877a-4e04b2f684dd" />
 
-<img width="9000" height="603" alt="image" src="https://github.com/user-attachments/assets/c51ee09e-eac6-49af-abf6-89b377ae4934" />
+<img width="625" height="603" alt="image" src="https://github.com/user-attachments/assets/c51ee09e-eac6-49af-abf6-89b377ae4934" />
 
 
 # Lessons Learned
