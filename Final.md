@@ -1,23 +1,23 @@
-#  สรุป Architecture ฟังก์ชันและขั้นตอนการทำงาน ของระบบ พร้อมไดอะแกรม
+# 1. สรุป Architecture ฟังก์ชันและขั้นตอนการทำงาน ของระบบ พร้อมไดอะแกรม
 <img width="625" height="436" alt="image" src="https://github.com/user-attachments/assets/2eda57fd-d6c2-4b41-ad7a-a92b407c73e5" />
 
-### ระบบประกอบด้วย 3 ส่วนหลัก:
+## ระบบประกอบด้วย 3 ส่วนหลัก:
 
-(1) Frontend (HTML/JS Static Web App)
+### (1) Frontend (HTML/JS Static Web App)
 * หน้านักศึกษา,หน้าอาจารย์ สื่อสารกับ Backend ผ่าน REST API
 * ใช้ Cognito ในการยืนยันตัวตนและตรวจสอบ role
 
-(2) Backend – Serverless on AWS
+### (2) Backend – Serverless on AWS
 
-### Amazon Cognito
+#### Amazon Cognito
 * จัดการ Authentication (login)
 * จัดการ Role-based access (Students / Teachers groups)
 
-### API Gateway
+#### API Gateway
 * ทำหน้าที่เป็น REST API endpoint
 * ตรวจสอบ Token (JWT) → ส่งข้อมูล claims เข้าสู่ Lambda
 
-### AWS Lambda Functions
+#### AWS Lambda Functions
 1. ระบบล็อกอิน (Authentication)
 * getMeFunction: ตรวจสอบ role จาก token
 2. ระบบอาจารย์ (Lecturer System)
@@ -33,19 +33,19 @@
 * exportAttendanceCSV: สร้างไฟล์ CSV สรุปสถานะการเข้าเรียน (เข้า/ขาด) ของนักศึกษาทุกคนใน "ทุกตาบเรียน" ที่ระบุ
 
 
-(3) Storage Layer
+### (3) Storage Layer
 
-### DynamoDB
+#### DynamoDB
 * Table: Attendance → เก็บข้อมูลเช็คชื่อ
 * Table: ClassSessions → คาบเรียน
 * Table: Courses → เก็บชื่อวิชา
 
-### Amazon S3
+#### Amazon S3
 * เก็บรูปภาพที่นักศึกษา upload
 
 ### Core Functionalities of the System
 
-### Student
+#### Student
 
 * Login ผ่าน Cognito
 * ระบบ redirect อัตโนมัติไปหน้า student
@@ -55,20 +55,20 @@
 * บันทึกรูป → S3
 * บันทึกข้อมูล (checkingtime, userId, courseid, rating, comment) → DynamoDB
 
-### Teacher
+#### Teacher
 
 * Dashboard รายวิชาที่สอน
 * ดูข้อมูลผู้เช็คชื่อ :
 * รูป, เวลา, รายชื่อ, คะเเนนความเข้าใจ, comment, ลบข้อมูล 
 
-### Analytics:
+#### Analytics:
 
 * เปอร์เซ็นต์ผู้เข้าเรียนรายสัปดาห์
 * เปอร์เซ็นต์รวมรายวิชา
 * Download CSV (ทุกคาบ)
 * ดู rating จากนักศึกษา
 
-# Well Architected Framework
+# 2. Well Architected Framework
 
 ## Operational Excellence (การดำเนินงานมีประสิทธิภาพ)
 หลักฐานในระบบ:
@@ -169,13 +169,13 @@
 * ลด energy footprint แบบชัดเจน
 * Serverless architecture คือโมเดลที่ประหยัดพลังงานที่สุดของ AWS
 
-# ภาพแสดงผลรวมในการทํางานจาก Github Repo Project
+# 3. ภาพแสดงผลรวมในการทํางานจาก Github Repo Project
 
 <img width="625" height="600" alt="image" src="https://github.com/user-attachments/assets/d2bd60cb-05e5-49f1-877a-4e04b2f684dd" />
 
 <img width="625" height="603" alt="image" src="https://github.com/user-attachments/assets/c51ee09e-eac6-49af-abf6-89b377ae4934" />
 
-# Lessons Learned
+# 4. Lessons Learned
 
 ## Technical Lessons
 
@@ -193,7 +193,7 @@
 * Feedback จากอาจารย์ช่วยพัฒนาระบบให้สมบูรณ์ขึ้น เช่นการเพิ่ม rating, การคิดเปอร์เซ็นต์การเข้าเรียน, การดาวน์โหลด CSV
 * ได้ฝึกทำงานแบบทีมจริงในสภาพแวดล้อม Production-level โดยเรียนรู้การ review โค้ด แบ่งงาน และช่วยกันแก้ปัญหาแบบเป็นระบบ
 
-# Impact & Next Steps
+# 5. Impact & Next Steps
 
 ## Impact
 
@@ -222,7 +222,7 @@
 * ระบบใช้ Serverless ทำให้ต้นทุนต่ำและยั่งยืน (Sustainability)
 * เป็นระบบจริงที่สามารถใช้งานในคาบเรียนจริงได้ ไม่ใช่ Mock-up
 
-## Next Steps
+## 6. Next Steps
 
 1. เพิ่ม GPS Validation
 
