@@ -73,13 +73,13 @@
 ## Operational Excellence (การดำเนินงานมีประสิทธิภาพ)
 หลักฐานในระบบ:
 
-* ใช้ AWS Lambda + API Gateway ทำให้ deployment ง่ายมาก (push code → deploy)
-* ระบบรองรับการเก็บ log ผ่าน CloudWatch Logs
+* ใช้ Serverless 100% AWS Lambda + API Gateway ทำให้ deployment ง่ายมาก (push code → deploy)
+* ระบบรองรับการเก็บ log ผ่าน CloudWatch Logs ในการติดตามและดีบัก (Debug) ปัญหาที่ซับซ้อน
 * แยก Lambda ชัดเจนตามหน้าที่ เช่น
-1. getMeFunction
-1. saveCheckinFunction
-1. getDashboardFunction
-1. exportCSVFunction
+* getMeFunction
+* recordAttendance
+* getStudentStats
+* exportCSVFunction
 
 ประโยชน์:
 
@@ -93,8 +93,9 @@
 
 * ใช้ Amazon Cognito สำหรับ Authentication + Authorization
 * แยก Role ชัดเจน:
-* Student → เช็คชื่อ
-* Teacher → ดู Dashboard / Export CSV
+* Students → เช็คชื่อ
+* Teachers → ดู Dashboard / Export CSV
+* API Gateway Authorizer: ทุก Endpoint ที่มีความสำคัญ ถูกตั้งค่าให้บังคับว่าผู้ใช้ต้องส่ง id_token ที่ถูกต้องมาใน Header เสมอ
 * การเข้าถึง Lambda ทุกรายการต้องมี ID Token แบบ Bearer
 * S3 ใช้โฟลเดอร์แบบ studentId/* ลดการรั่วไหลของไฟล์
 * DynamoDB ไม่มีข้อมูล PII ที่ไวต่อความเสี่ยง (เช่น เบอร์โทร / ที่อยู่)
@@ -104,6 +105,7 @@
 * ลดความเสี่ยงจากการโจมตี SQL Injection เพราะเป็น NoSQL
 * จำกัดสิทธิ์ตาม principle of least privilege
 * ผู้ใช้ทุกคนต้อง Auth ผ่าน Cognito เสมอ
+* ป้องกันการเข้าถึงข้อมูลโดยไม่ได้รับอนุญาตอย่างสมบูรณ์
 
 ## Reliability (ความเสถียร)
 
@@ -111,6 +113,7 @@
 
 * API Gateway รองรับ auto-scaling ตามปริมาณ request
 * DynamoDB ไม่ต้องดูแล server ไม่มี downtime จาก maintenance
+* DynamoDB: เราออกแบบ Primary Key ของตาราง Attendance ให้เป็น Composite Key (sessionId + userId) เพื่อป้องกันการเขียนข้อมูลทับกัน (Data Overwriting) เมื่อนักศึกษาเช็คชื่อ     พร้อมกัน
 * Lambda รองรับ execution concurrency โดยอัตโนมัติ
 * การออกแบบ table:
 
@@ -122,19 +125,21 @@
 
 * ระบบไม่ล่มแม้มีนักศึกษาจำนวนมากเช็คชื่อพร้อมกัน
 * ไม่ต้องทำ Load Balancer หรือ HA เอง
+* ข้อมูลการเช็คชื่อของนักศึกษาทุกคนจะถูกบันทึกอย่างถูกต้อง ไม่มีการทับซ้อนหรือสูญหาย
 
 ## Performance Efficiency (ประสิทธิภาพการประมวลผล)
 
 หลักฐานในระบบ:
 
-* ใช้ DynamoDB ซึ่งเป็น low-latency (<10ms) read/write
-* Dashboard ไม่ดึงข้อมูลทุกคาบ แต่ดึงเฉพาะ courseId ผ่าน scan filter
-* เพื่อนในกลุ่มเพิ่มการคำนวณเปอร์เซ็นต์การเข้าเรียน → ทำภายใน Lambda ไม่ทำใน frontend
+* ใช้ DynamoDB เป็นฐานข้อมูลหลัก ซึ่งให้ประสิทธิภาพในการอ่าน/เขียนข้อมูลที่รวดเร็วมาก (Low-latency)
+* การใช้ GSI (Global Secondary Index): เราสร้าง GSI บนตาราง เพื่อให้ Lambda getStudentStats สามารถ Query ข้อมูลสถิติได้อย่างรวดเร็ว แทนการใช้ Scan ที่ช้าและเปลืองทรัพยากร
+* Backend for Frontend : Logic การคำนวณที่ซับซ้อน (เช่น การนับ %, การจัดกลุ่มตามคาบเรียน) ถูกย้ายไปทำใน Lambda ทั้งหมด ทำให้ Frontend (stats.js) ทำหน้าที่แค่ "แสดงผล" เท่านั้น
 * ระบบ Export CSV ทำงานแบบ on-demand เพื่อไม่กินทรัพยากร
 
 ประโยชน์:
 
 * Query เร็วมากแม้ข้อมูลจำนวนมาก
+* หน้า Dashboard สถิติโหลดเร็ว แม้ว่าจะมีข้อมูลการเช็คชื่อหลายพันรายการ
 * ภาระงานส่วนใหญ่ไปอยู่ใน Lambda ไม่ได้ดึงมาประมวลผลบน client
 
 ## Cost Optimization (ลดค่าใช้จ่าย)
@@ -144,13 +149,6 @@
 * 100% Serverless → จ่ายเท่าที่ใช้ (Pay-per-use)
 * DynamoDB ใช้ on-demand capacity (เหมาะกับระบบที่ traffic ไม่แน่นอน)
 * รูปภาพนักเรียนเก็บบน S3 ซึ่งมีราคาถูกกว่า RDS หลายเท่า
-* สามารถย้ายรูปเก่าไป S3 Standard-IA เพื่อประหยัดค่า storage
-* ค่าใช้จ่ายโดยประมาณ:
-
-1. Lambda: หลักสิบ–ร้อยบาทต่อเดือน
-1. API Gateway: ตามจำนวน request
-1. S3: รูปภาพน้อย ไม่กี่ MB
-1. DynamoDB: น้อยกว่า 25 บาท/เดือน
 
 ประโยชน์:
 
@@ -226,22 +224,18 @@
 
 ## Next Steps
 
-1. ตรวจจับใบหน้าด้วย AI (Face Recognition)
-
-ใช้ Amazon Rekognition ตรวจสอบว่าเป็นนักศึกษาคนเดียวกับผู้ลงทะเบียน → ป้องกันการเช็คชื่อแทนกัน 100%
-
-2. เพิ่ม GPS Validation
+1. เพิ่ม GPS Validation
 
 เช็คตำแหน่งปัจจุบันว่าผู้ใช้อยู่ในมหาวิทยาลัยจริงก่อนอนุญาตเช็คชื่อ → เพิ่มความน่าเชื่อถือของระบบ
 
-3. ระบบแจ้งเตือนอัตโนมัติ (Notifications)
+2. ระบบแจ้งเตือนอัตโนมัติ (Notifications)
 
 * แจ้งเตือนผ่าน LINE Notify / SNS เช่น
 * คาบเรียนกำลังเริ่ม
 * เช็คชื่อใกล้ปิด
 * ขาดเรียนหลายครั้งติดกัน
 
-4. Integration กับระบบทะเบียน มธ. (Student/ Course API)
+3. Integration กับระบบทะเบียน มธ. (Student/ Course API)
 
 * ดึงข้อมูล
 * รายวิชา
@@ -249,20 +243,20 @@
 * ตารางเรียน
 * อัตโนมัติ ไม่ต้องกรอกเอง ลดความผิดพลาดของข้อมูล
 
-5. Dashboard สำหรับผู้ดูแลระบบระดับคณะ/สำนักทะเบียน
+4. Dashboard สำหรับผู้ดูแลระบบระดับคณะ/สำนักทะเบียน
 
 * สรุปการเข้าเรียนของทุกวิชา
 * วิเคราะห์แนวโน้มการมาเรียนระดับคณะ
 * จัดอันดับวิชาที่มีการเข้าเรียนต่ำ
 
-6. ปรับ UI/UX ให้ดีขึ้นสำหรับ Mobile-first
+5. ปรับ UI/UX ให้ดีขึ้นสำหรับ Mobile-first
 
 * ทำ Responsive แท้
 * ปุ่มใหญ่ขึ้น
 * Dark mode
 * Loading state + error state ที่ชัดเจนขึ้น
 
-7. Analytics ขั้นสูง
+6. Analytics ขั้นสูง
 
 * สร้าง Insight เช่น
 * นักศึกษาที่มีความเสี่ยงไม่ผ่านรายวิชา
