@@ -48,47 +48,34 @@
 ### Student
 
 * Login ผ่าน Cognito
-
 * ระบบ redirect อัตโนมัติไปหน้า student
-
 * หน้า Check-in:
 * สามารถให้คะแนนความเข้าใจ (1–5) + comment
-
 * ถ่าย/อัปโหลดรูป
-
 * บันทึกรูป → S3
-
 * บันทึกข้อมูล (checkingtime, userId, courseid, rating, comment) → DynamoDB
 
 ### Teacher
 
 * Dashboard รายวิชาที่สอน
-
 * ดูข้อมูลผู้เช็คชื่อ :
-
 * รูป, เวลา, รายชื่อ, คะเเนนความเข้าใจ, comment, ลบข้อมูล 
 
 ### Analytics:
 
 * เปอร์เซ็นต์ผู้เข้าเรียนรายสัปดาห์
-
 * เปอร์เซ็นต์รวมรายวิชา
-
 * Download CSV (ทุกคาบ)
-
 * ดู rating จากนักศึกษา
 
 # Well Architected Framework
 
 ## Operational Excellence (การดำเนินงานมีประสิทธิภาพ)
-
 หลักฐานในระบบ:
+
 * ใช้ AWS Lambda + API Gateway ทำให้ deployment ง่ายมาก (push code → deploy)
-
 * ระบบรองรับการเก็บ log ผ่าน CloudWatch Logs
-
 * แยก Lambda ชัดเจนตามหน้าที่ เช่น
-
 1. getMeFunction
 1. saveCheckinFunction
 1. getDashboardFunction
@@ -97,9 +84,7 @@
 ประโยชน์:
 
 * แก้ปัญหาเฉพาะจุดได้ง่าย (function isolation)
-
 * ลด downtime เพราะไม่มี server
-
 * เวอร์ชันโค้ดถูกจัดเก็บใน GitHub อย่างเป็นระบบและตรวจสอบย้อนหลังได้
 
 ## Security (ความปลอดภัยของข้อมูล)
@@ -107,25 +92,17 @@
 หลักฐานในระบบ:
 
 * ใช้ Amazon Cognito สำหรับ Authentication + Authorization
-
 * แยก Role ชัดเจน:
-
 * Student → เช็คชื่อ
-
 * Teacher → ดู Dashboard / Export CSV
-
 * การเข้าถึง Lambda ทุกรายการต้องมี ID Token แบบ Bearer
-
 * S3 ใช้โฟลเดอร์แบบ studentId/* ลดการรั่วไหลของไฟล์
-
 * DynamoDB ไม่มีข้อมูล PII ที่ไวต่อความเสี่ยง (เช่น เบอร์โทร / ที่อยู่)
 
 ประโยชน์:
 
 * ลดความเสี่ยงจากการโจมตี SQL Injection เพราะเป็น NoSQL
-
 * จำกัดสิทธิ์ตาม principle of least privilege
-
 * ผู้ใช้ทุกคนต้อง Auth ผ่าน Cognito เสมอ
 
 ## Reliability (ความเสถียร)
@@ -133,23 +110,17 @@
 หลักฐานในระบบ:
 
 * API Gateway รองรับ auto-scaling ตามปริมาณ request
-
 * DynamoDB ไม่ต้องดูแล server ไม่มี downtime จาก maintenance
-
 * Lambda รองรับ execution concurrency โดยอัตโนมัติ
-
 * การออกแบบ table:
 
-Attendance ใช้ (sessionId, userId) → ไม่ชนกัน
-
-Enrollments ใช้ (courseId, userId) → ค้นหาได้เร็วมาก
-
-Dashboard query เฉพาะ courseId ลด scan overload
+1. Attendance ใช้ (sessionId, userId) → ไม่ชนกัน
+1. Enrollments ใช้ (courseId, userId) → ค้นหาได้เร็วมาก
+1. Dashboard query เฉพาะ courseId ลด scan overload
 
 ประโยชน์:
 
 * ระบบไม่ล่มแม้มีนักศึกษาจำนวนมากเช็คชื่อพร้อมกัน
-
 * ไม่ต้องทำ Load Balancer หรือ HA เอง
 
 ## Performance Efficiency (ประสิทธิภาพการประมวลผล)
@@ -157,17 +128,13 @@ Dashboard query เฉพาะ courseId ลด scan overload
 หลักฐานในระบบ:
 
 * ใช้ DynamoDB ซึ่งเป็น low-latency (<10ms) read/write
-
 * Dashboard ไม่ดึงข้อมูลทุกคาบ แต่ดึงเฉพาะ courseId ผ่าน scan filter
-
 * เพื่อนในกลุ่มเพิ่มการคำนวณเปอร์เซ็นต์การเข้าเรียน → ทำภายใน Lambda ไม่ทำใน frontend
-
 * ระบบ Export CSV ทำงานแบบ on-demand เพื่อไม่กินทรัพยากร
 
 ประโยชน์:
 
 * Query เร็วมากแม้ข้อมูลจำนวนมาก
-
 * ภาระงานส่วนใหญ่ไปอยู่ใน Lambda ไม่ได้ดึงมาประมวลผลบน client
 
 ## Cost Optimization (ลดค่าใช้จ่าย)
@@ -175,26 +142,19 @@ Dashboard query เฉพาะ courseId ลด scan overload
 หลักฐานในระบบ:
 
 * 100% Serverless → จ่ายเท่าที่ใช้ (Pay-per-use)
-
 * DynamoDB ใช้ on-demand capacity (เหมาะกับระบบที่ traffic ไม่แน่นอน)
-
 * รูปภาพนักเรียนเก็บบน S3 ซึ่งมีราคาถูกกว่า RDS หลายเท่า
-
 * สามารถย้ายรูปเก่าไป S3 Standard-IA เพื่อประหยัดค่า storage
-
 * ค่าใช้จ่ายโดยประมาณ:
 
-Lambda: หลักสิบ–ร้อยบาทต่อเดือน
-
-API Gateway: ตามจำนวน request
-
-S3: รูปภาพน้อย ไม่กี่ MB
-
-DynamoDB: น้อยกว่า 25 บาท/เดือน
+1. Lambda: หลักสิบ–ร้อยบาทต่อเดือน
+1. API Gateway: ตามจำนวน request
+1. S3: รูปภาพน้อย ไม่กี่ MB
+1. DynamoDB: น้อยกว่า 25 บาท/เดือน
 
 ประโยชน์:
-* เหมาะกับระบบสาขา CS ที่ไม่ได้มี traffic ตลอดทั้งปี
 
+* เหมาะกับระบบสาขา CS ที่ไม่ได้มี traffic ตลอดทั้งปี
 * ไม่ต้องเช่า EC2 หรือฐานข้อมูลราคาแพง
 
 ## Sustainability (ความยั่งยืนด้านพลังงาน)
@@ -202,17 +162,13 @@ DynamoDB: น้อยกว่า 25 บาท/เดือน
 หลักฐานในระบบ:
 
 * Lambda + DynamoDB + S3 → ไม่มี server วิ่งค้าง (Zero idle resources)
-
 * Static Web Hosting → ไม่มีการ render ฝั่ง server
-
 * Query เฉพาะข้อมูลที่จำเป็น ลด compute load
-
 * Export CSV แบบ on-demand ไม่สร้าง batch job ไม่สิ้นเปลืองพลังงาน
 
 ประโยชน์:
 
 * ลด energy footprint แบบชัดเจน
-
 * Serverless architecture คือโมเดลที่ประหยัดพลังงานที่สุดของ AWS
 
 # ภาพแสดงผลรวมในการทํางานจาก Github Repo Project
