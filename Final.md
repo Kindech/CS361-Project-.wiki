@@ -1,7 +1,7 @@
 #  สรุป Architecture ฟังก์ชันและขั้นตอนการทำงาน ของระบบ พร้อมไดอะแกรม
 <img width="625" height="436" alt="image" src="https://github.com/user-attachments/assets/2eda57fd-d6c2-4b41-ad7a-a92b407c73e5" />
 
-ระบบประกอบด้วย 3 ส่วนหลัก:
+### ระบบประกอบด้วย 3 ส่วนหลัก:
 
 (1) Frontend (HTML/JS Static Web App)
 * หน้านักศึกษา,หน้าอาจารย์ สื่อสารกับ Backend ผ่าน REST API
@@ -25,6 +25,7 @@ AWS Lambda Functions
 * exportCSVFunction: สร้างไฟล์ CSV และเก็บลง S3
 
 (3) Storage Layer
+
 DynamoDB
 * Table: Attendance → เก็บข้อมูลเช็คชื่อ
 * Table: Users → เก็บข้อมูลนักศึกษา/อาจารย์
@@ -34,3 +35,39 @@ DynamoDB
 Amazon S3
 * เก็บรูปภาพที่นักศึกษา upload
 * เก็บไฟล์ CSV ที่อาจารย์ export
+
+### Core Functionalities of the System
+
+Student
+
+Login ผ่าน Cognito
+
+ระบบ redirect อัตโนมัติไปหน้า student
+
+หน้า Check-in:
+
+ถ่าย/อัปโหลดรูป
+
+บันทึกรูป → S3
+
+บันทึกข้อมูล (เวลา, email, userId, course, location) → DynamoDB
+
+สามารถให้คะแนนความเข้าใจ (1–5) + comment
+
+Teacher
+
+Dashboard รายวิชาที่สอน
+
+ดูข้อมูลผู้เช็คชื่อ (เรียลไทม์):
+
+รูป, เวลา, รายชื่อ
+
+Analytics:
+
+เปอร์เซ็นต์ผู้เข้าเรียนรายสัปดาห์
+
+เปอร์เซ็นต์รวมรายวิชา
+
+Download CSV (รายสัปดาห์หรือรายคาบ)
+
+ดู rating จากนักศึกษา
