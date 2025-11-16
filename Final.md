@@ -179,4 +179,20 @@
 
 # Lessons Learned
 
+## Technical Lessons
+
+* เข้าใจการทำ Serverless Architecture จริง ผ่านการใช้ Cognito, API Gateway, Lambda, S3, DynamoDB ทำให้รู้วิธีออกแบบระบบที่ไม่ต้องดูแลเซิร์ฟเวอร์และสเกลอัตโนมัติ
+* เข้าใจ Authentication Flow ของ Cognito เช่นการจัดการ token ใน URL, การตรวจสอบ group, การส่ง Authorization header ซึ่งช่วยแก้ปัญหา CORS และ token expired ได้
+* เรียนรู้การเชื่อมต่อระหว่าง Frontend → API → Lambda → DynamoDB อย่างเป็นระบบ ทำให้มองเห็นภาพครบลูปตั้งแต่ผู้ใช้ submit รูปจนถึงบันทึกลงฐานข้อมูลพร้อมแสดงใน Dashboard
+* ได้ฝึกออกแบบข้อมูลบน DynamoDB แบบ NoSQL เช่นการใช้ composite key, scan/filter และการทำข้อมูล summary สำหรับ Dashboard
+* เรียนรู้การทำ Feature จริงบนระบบ Cloud เช่นการอัปโหลดรูป base64 ไป S3, การสรุปเปอร์เซ็นต์การเข้าเรียน, การ export CSV ซึ่งเป็นทักษะที่ใช้จริงในงานสาย Cloud/Full-stack
+
+## Teamwork Lessons
+
+* การแบ่งงานตามฟีเจอร์ช่วยแก้ปัญหาซ้ำซ้อน เช่นแบ่งเป็น Login/auth, Check-in flow, Dashboard, AWS backend
+* การใช้ GitHub Issues และ Project Board ช่วยติดตามงานได้ดีมาก ทุกคนรู้ว่ากำลังทำอะไรอยู่และต้องทำต่ออะไร
+* การสื่อสารและแก้ปัญหาร่วมกันสำคัญมาก โดยเฉพาะปัญหาซับซ้อน เช่น CORS, callback URL, IAM ทำให้เรียนรู้วิธี debug ทีละชั้น
+* Feedback จากอาจารย์ช่วยพัฒนาระบบให้สมบูรณ์ขึ้น เช่นการเพิ่ม rating, การคิดเปอร์เซ็นต์การเข้าเรียน, การดาวน์โหลด CSV
+* ได้ฝึกทำงานแบบทีมจริงในสภาพแวดล้อม Production-level โดยเรียนรู้การ review โค้ด แบ่งงาน และช่วยกันแก้ปัญหาแบบเป็นระบบ
+
 # Impact & Next Steps
