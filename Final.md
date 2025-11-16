@@ -26,13 +26,13 @@
 
 (3) Storage Layer
 
-DynamoDB
+### DynamoDB
 * Table: Attendance → เก็บข้อมูลเช็คชื่อ
 * Table: Users → เก็บข้อมูลนักศึกษา/อาจารย์
 * Table: ClassSessions → คาบเรียน
 * Table: Feedback → คะแนนความเข้าใจ
 
-Amazon S3
+### Amazon S3
 * เก็บรูปภาพที่นักศึกษา upload
 * เก็บไฟล์ CSV ที่อาจารย์ export
 
