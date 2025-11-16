@@ -9,15 +9,15 @@
 
 (2) Backend – Serverless on AWS
 
-Amazon Cognito
+### Amazon Cognito
 * จัดการ Authentication (login)
 * จัดการ Role-based access (student / teacher groups)
 
-API Gateway
+### API Gateway
 * ทำหน้าที่เป็น REST API endpoint
 * ตรวจสอบ Token (JWT) → ส่งข้อมูล claims เข้าสู่ Lambda
 
-AWS Lambda Functions
+### AWS Lambda Functions
 * getMeFunction: ตรวจสอบ role จาก token
 * saveCheckinFunction: บันทึกข้อมูลเช็คชื่อ + อัปโหลดรูปไป S3
 * getDashboardFunction: ดึงข้อมูลผู้เช็คชื่อ + สรุปเปอร์เซ็นต์การเข้าเรียน
@@ -40,36 +40,36 @@ Amazon S3
 
 #### Student
 
-Login ผ่าน Cognito
+* Login ผ่าน Cognito
 
-ระบบ redirect อัตโนมัติไปหน้า student
+* ระบบ redirect อัตโนมัติไปหน้า student
 
-หน้า Check-in:
+* หน้า Check-in:
 
-ถ่าย/อัปโหลดรูป
+* ถ่าย/อัปโหลดรูป
 
-บันทึกรูป → S3
+* บันทึกรูป → S3
 
-บันทึกข้อมูล (เวลา, email, userId, course, location) → DynamoDB
+* บันทึกข้อมูล (เวลา, email, userId, course, location) → DynamoDB
 
-สามารถให้คะแนนความเข้าใจ (1–5) + comment
+* สามารถให้คะแนนความเข้าใจ (1–5) + comment
 
 #### Teacher
 
-Dashboard รายวิชาที่สอน
+* Dashboard รายวิชาที่สอน
 
-ดูข้อมูลผู้เช็คชื่อ (เรียลไทม์):
+* ดูข้อมูลผู้เช็คชื่อ (เรียลไทม์):
 
-รูป, เวลา, รายชื่อ
+* รูป, เวลา, รายชื่อ
 
 #### Analytics
 
-เปอร์เซ็นต์ผู้เข้าเรียนรายสัปดาห์
+* เปอร์เซ็นต์ผู้เข้าเรียนรายสัปดาห์
 
-เปอร์เซ็นต์รวมรายวิชา
+* เปอร์เซ็นต์รวมรายวิชา
 
-Download CSV (รายสัปดาห์หรือรายคาบ)
+* Download CSV (รายสัปดาห์หรือรายคาบ)
 
-ดู rating จากนักศึกษา
+* ดู rating จากนักศึกษา
 
 # Well Architected Framework
