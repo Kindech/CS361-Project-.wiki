@@ -71,3 +71,5 @@ Dashboard รายวิชาที่สอน
 Download CSV (รายสัปดาห์หรือรายคาบ)
 
 ดู rating จากนักศึกษา
+
+# Well Architected Framework
