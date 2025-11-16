@@ -38,7 +38,7 @@ Amazon S3
 
 ### Core Functionalities of the System
 
-Student
+#### Student
 
 Login ผ่าน Cognito
 
@@ -54,7 +54,7 @@ Login ผ่าน Cognito
 
 สามารถให้คะแนนความเข้าใจ (1–5) + comment
 
-Teacher
+#### Teacher
 
 Dashboard รายวิชาที่สอน
 
@@ -62,7 +62,7 @@ Dashboard รายวิชาที่สอน
 
 รูป, เวลา, รายชื่อ
 
-Analytics:
+#### Analytics
 
 เปอร์เซ็นต์ผู้เข้าเรียนรายสัปดาห์
 
